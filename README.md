@@ -25,10 +25,9 @@ When the timer is not running, Instagram works normally.
 |---|---|
 | `manifest.json` | Name, permissions, and which files Chrome runs |
 | `popup.html`, `popup.js` | The small window: on/off, timer, count |
-| `content.js` | Runs on Instagram: pauses videos and shows the drawn cat |
-| `background.js` | Plays sounds, counts, changes the tab, sets the badge |
+| `content.js` | Runs on Instagram: pauses videos, shows the drawn cat, then the real cat |
+| `background.js` | Plays sounds, counts, closes the tab, sets the badge |
 | `offscreen.html`, `offscreen.js` | Hidden page that plays the sounds |
-| `end.html`, `end.js` | The real cat claps, then the tab closes |
 | `meme.mp3`, `clap.mp3`, `clap.webm` | Sounds and video |
 
 ## Privacy
@@ -36,3 +35,7 @@ No tracking and no network requests. The timer, the on/off choice and the count
 are saved only in your browser.
 
 Permissions: `storage` (save those three things) and `offscreen` (play sound).
+
+## Credits
+The real cat video comes from a green screen clip. The original has the maker's
+name on it, only partly readable: "@IGREENSCR...".

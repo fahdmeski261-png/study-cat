@@ -12,7 +12,13 @@ const CSS=`
 #cz.reach .paw{left:calc(100% - 50px);top:8px}
 #cz.pull .paw{top:105%;transition:top .8s ease-in}
 #cz .blind{position:absolute;inset:0;background:#17151c;transform:translateY(-101%);transition:transform .8s ease-in}
-#cz.pull .blind{transform:none}`;
+#cz.pull .blind{transform:none}
+/* the real cat: no background, only a thin white edge like a sticker.
+   clip-path cuts the top right corner, where the video has a small dirty spot */
+#cz.real{background:none}
+#cz video{position:absolute;left:50%;top:50%;height:80vh;max-width:90vw;transform:translate(-50%,-50%);
+ clip-path:polygon(-5% -5%,91% -5%,91% 9%,105% 9%,105% 105%,-5% 105%);
+ filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff)}`;
 function catShow(done){
  const z=document.createElement('div');z.id='cz';
  z.innerHTML='<style>'+CSS+'</style><div class="blind"></div><div class="cat">'+SVG+'</div><div class="paw"></div>';
@@ -24,7 +30,22 @@ function catShow(done){
  return z;
 }
 
-const pauseAll=()=>document.querySelectorAll('video,audio').forEach(m=>m.pause());
+// The real cat (clap.webm) as a sticker on top of Instagram. "done" runs when it ends.
+function realCat(z,done){
+ const v=document.createElement('video');
+ v.src=chrome.runtime.getURL('clap.webm');
+ v.muted=true; // the clap sound comes from offscreen.js
+ v.addEventListener('playing',()=>chrome.runtime.sendMessage('clap'),{once:true});
+ v.addEventListener('ended',done);
+ v.addEventListener('error',done); // video problem: still close the tab
+ z.querySelectorAll('.blind,.cat,.paw').forEach(e=>e.remove()); // no more drawn cat or dark screen
+ z.className='real';
+ z.appendChild(v);
+ v.play().catch(()=>{}); // if the tab was removed or hidden
+}
+
+// Pause every sound and video of Instagram, but not our own cat
+const pauseAll=()=>document.querySelectorAll('video,audio').forEach(m=>m.closest('#cz')||m.pause());
 let cat=null; // the cat on the screen, or null
 let quiet=0;  // the timer that keeps videos paused, or 0
 
@@ -35,7 +56,8 @@ function catchYou(){
  if(document.hidden||cat)return;
  chrome.runtime.sendMessage('speak');
  cat=catShow(z=>{
-  if(z===cat)chrome.runtime.sendMessage('close'); // not if this cat was removed
+  if(z!==cat)return; // this cat was removed
+  realCat(z,()=>{if(z===cat)chrome.runtime.sendMessage('close')});
  });
 }
 

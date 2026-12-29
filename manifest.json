@@ -1,7 +1,7 @@
 {
  "manifest_version": 3,
  "name": "Study Cat",
- "version": "1.1",
+ "version": "1.2",
  "description": "A black cat closes Instagram while you study.",
  "permissions": [
   "offscreen",
@@ -23,6 +23,16 @@
     "content.js"
    ],
    "run_at": "document_idle"
+  }
+ ],
+ "web_accessible_resources": [
+  {
+   "resources": [
+    "clap.webm"
+   ],
+   "matches": [
+    "*://*.instagram.com/*"
+   ]
   }
  ]
 }

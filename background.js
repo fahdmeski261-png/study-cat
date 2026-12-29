@@ -29,10 +29,8 @@ chrome.runtime.onMessage.addListener((msg,sender)=>{
   play('meme.mp3',sender.tab.id);
   countOne();
  }
- if(msg==='clap') play('clap.mp3',sender.tab.id); // end.js: the real cat started clapping
- // content.js: the dark screen is down, so show the real cat in the same tab.
- // (end.js closes the tab when the video ends.)
- if(msg==='close') chrome.tabs.update(sender.tab.id,{url:chrome.runtime.getURL('end.html')});
+ if(msg==='clap') play('clap.mp3',sender.tab.id); // content.js: the real cat started clapping
+ if(msg==='close') chrome.tabs.remove(sender.tab.id); // content.js: the real cat is finished
 });
 
 // The badge shows "OFF" when the cat is off. Chrome forgets the badge when it
